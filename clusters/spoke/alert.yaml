@@ -1,0 +1,21 @@
+# CLUSTER_NAME is substituted by hack/up.sh for each spoke.
+apiVersion: notification.toolkit.fluxcd.io/v1beta3
+kind: Alert
+metadata:
+  name: helmrelease-failures
+  namespace: apps
+spec:
+  providerRef:
+    name: hub-printer
+  eventSeverity: error
+  eventMetadata:
+    summary: HelmRelease or chart source failed
+    cluster: CLUSTER_NAME
+    env: lab
+  eventSources:
+    - kind: HelmRelease
+      name: podinfo
+      namespace: apps
+    - kind: OCIRepository
+      name: podinfo
+      namespace: apps

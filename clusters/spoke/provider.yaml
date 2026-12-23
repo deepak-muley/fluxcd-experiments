@@ -1,0 +1,13 @@
+# Lesson 1: HMAC webhook to the hub printer.
+# The Alert and Provider live in apps so they match HelmRelease events in apps.
+apiVersion: notification.toolkit.fluxcd.io/v1beta3
+kind: Provider
+metadata:
+  name: hub-printer
+  namespace: apps
+spec:
+  type: generic-hmac
+  address: http://flux-hub-control-plane:30080/flux-events
+  timeout: 30s
+  secretRef:
+    name: hub-webhook

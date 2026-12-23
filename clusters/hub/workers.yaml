@@ -1,0 +1,141 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: status-worker
+  namespace: hub-system
+  labels:
+    app: status-worker
+    role: status
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: status-worker
+  template:
+    metadata:
+      labels:
+        app: status-worker
+        role: status
+    spec:
+      containers:
+        - name: worker
+          image: python:3.12-alpine
+          imagePullPolicy: IfNotPresent
+          command:
+            - sh
+            - -c
+            - pip install --quiet --no-cache-dir --root-user-action=ignore nats-py && exec python3 /app/worker.py
+          env:
+            - name: ROLE
+              value: status
+            - name: DURABLE
+              value: status-workers
+            - name: NATS_URL
+              value: nats://nats.hub-system.svc:4222
+            - name: NATS_USER
+              valueFrom:
+                secretKeyRef:
+                  name: nats-auth
+                  key: username
+            - name: NATS_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: nats-auth
+                  key: password
+            - name: PYTHONUNBUFFERED
+              value: "1"
+          volumeMounts:
+            - name: app
+              mountPath: /app
+              readOnly: true
+          readinessProbe:
+            exec:
+              command: ["cat", "/tmp/worker-ready"]
+            periodSeconds: 2
+            failureThreshold: 30
+          resources:
+            requests:
+              cpu: 20m
+              memory: 64Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
+      terminationGracePeriodSeconds: 15
+      volumes:
+        - name: app
+          configMap:
+            name: flux-workers
+            items:
+              - key: worker.py
+                path: worker.py
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: notify-worker
+  namespace: hub-system
+  labels:
+    app: notify-worker
+    role: notify
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: notify-worker
+  template:
+    metadata:
+      labels:
+        app: notify-worker
+        role: notify
+    spec:
+      containers:
+        - name: worker
+          image: python:3.12-alpine
+          imagePullPolicy: IfNotPresent
+          command:
+            - sh
+            - -c
+            - pip install --quiet --no-cache-dir --root-user-action=ignore nats-py && exec python3 /app/worker.py
+          env:
+            - name: ROLE
+              value: notify
+            - name: DURABLE
+              value: notify-workers
+            - name: NATS_URL
+              value: nats://nats.hub-system.svc:4222
+            - name: NATS_USER
+              valueFrom:
+                secretKeyRef:
+                  name: nats-auth
+                  key: username
+            - name: NATS_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: nats-auth
+                  key: password
+            - name: PYTHONUNBUFFERED
+              value: "1"
+          volumeMounts:
+            - name: app
+              mountPath: /app
+              readOnly: true
+          readinessProbe:
+            exec:
+              command: ["cat", "/tmp/worker-ready"]
+            periodSeconds: 2
+            failureThreshold: 30
+          resources:
+            requests:
+              cpu: 20m
+              memory: 64Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
+      terminationGracePeriodSeconds: 15
+      volumes:
+        - name: app
+          configMap:
+            name: flux-workers
+            items:
+              - key: worker.py
+                path: worker.py

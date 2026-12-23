@@ -1,0 +1,13 @@
+# POC: publish failure events to hub NATS. Workers read from JetStream.
+apiVersion: notification.toolkit.fluxcd.io/v1beta3
+kind: Provider
+metadata:
+  name: hub-nats
+  namespace: apps
+spec:
+  type: nats
+  address: nats://flux-hub-control-plane:30222
+  channel: flux.events.helm.failed
+  timeout: 30s
+  secretRef:
+    name: nats-creds

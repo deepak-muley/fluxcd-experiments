@@ -1,0 +1,89 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: event-printer
+  namespace: hub-system
+  labels:
+    app: event-printer
+spec:
+  type: NodePort
+  selector:
+    app: event-printer
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080
+      nodePort: 30080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: event-printer
+  namespace: hub-system
+  labels:
+    app: event-printer
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: event-printer
+  template:
+    metadata:
+      labels:
+        app: event-printer
+    spec:
+      containers:
+        - name: printer
+          image: python:3.12-alpine
+          imagePullPolicy: IfNotPresent
+          command: ["python3", "/app/server.py"]
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: PORT
+              value: "8080"
+            - name: EVENT_PATH
+              value: /flux-events
+            - name: HMAC_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: hub-webhook
+                  key: token
+            - name: PYTHONUNBUFFERED
+              value: "1"
+          volumeMounts:
+            - name: app
+              mountPath: /app
+              readOnly: true
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 10m
+              memory: 32Mi
+            limits:
+              cpu: 100m
+              memory: 64Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            runAsUser: 65534
+            capabilities:
+              drop: ["ALL"]
+      volumes:
+        - name: app
+          configMap:
+            name: event-printer
+            items:
+              - key: server.py
+                path: server.py
