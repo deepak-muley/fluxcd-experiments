@@ -68,6 +68,7 @@ Tear down only this lab:
 7. [Scalability](docs/07-scalability.md)
 8. [Ideal scalable architecture](docs/08-ideal-architecture.md)
 9. [NATS POC](docs/09-nats-poc.md)
+10. [Further reading](docs/10-further-reading.md) — official Flux docs and videos
 
 ## Layout
 

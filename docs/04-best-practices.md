@@ -73,3 +73,5 @@ Scripts create clusters, install Flux, generate the HMAC token, and apply manife
 4. Verify chart signatures with Cosign on the `OCIRepository`.
 5. Turn on multi-tenant notification flags and split Alerts by namespace.
 6. Replace the lab printer with a fast ingest, queue, and dedupe path before pointing hundreds of spokes at the hub. See [Scalability](07-scalability.md), [Ideal scalable architecture](08-ideal-architecture.md), and the runnable [NATS POC](09-nats-poc.md).
+
+Upstream docs and videos are listed in [Further reading](10-further-reading.md).

@@ -149,3 +149,13 @@ kubectl -n flux-system logs deploy/notification-controller
 ```
 
 `Provider` and `Alert` do not expose rich Ready conditions. If the hub stays quiet, the controller logs are the source of truth.
+
+## Further reading
+
+- [Providers](https://fluxcd.io/flux/components/notification/providers/), including `generic-hmac` and `nats`
+- [Alerts](https://fluxcd.io/flux/components/notification/alerts/)
+- [Receivers](https://fluxcd.io/flux/components/notification/receivers/)
+- [Flux alerts guide](https://fluxcd.io/flux/monitoring/alerts/)
+- [Setting up Notifications, Alerts, & Webhooks](https://www.youtube.com/watch?v=cakxixc-yQk)
+
+The full list is in [Further reading](10-further-reading.md).

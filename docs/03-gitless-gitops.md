@@ -116,3 +116,13 @@ kubectl -n apps describe ocirepository podinfo
 kubectl -n apps describe helmrelease podinfo
 flux events --for HelmRelease/podinfo -n apps
 ```
+
+## Further reading
+
+- [OCI cheatsheet](https://fluxcd.io/flux/cheatsheets/oci-artifacts/)
+- [OCI Repositories](https://fluxcd.io/flux/components/source/ocirepositories/)
+- [Helm Releases](https://fluxcd.io/flux/components/helm/helmreleases/)
+- [Flux - The GitLess GitOps Edition](https://www.youtube.com/watch?v=TFv15d0iy8M)
+- [Flux Beyond Git: Harnessing the Power of OCI](https://www.youtube.com/watch?v=gKR95Kmc5ac)
+
+More links are in [Further reading](10-further-reading.md).

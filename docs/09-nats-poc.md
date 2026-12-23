@@ -100,3 +100,11 @@ kubectl --context kind-flux-hub -n hub-system logs deploy/status-worker
 kubectl --context kind-flux-hub -n hub-system logs deploy/notify-worker
 kubectl --context kind-flux-spoke-1 -n apps get provider,alert
 ```
+
+## Further reading
+
+- Flux [`nats` Provider](https://fluxcd.io/flux/components/notification/providers/)
+- [JetStream concepts](https://docs.nats.io/concepts/jetstream)
+- [Durable consumer tutorial](https://docs.nats.io/tutorials/stream-consumer)
+
+The wider notification reading list is in [Further reading](10-further-reading.md).

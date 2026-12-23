@@ -143,3 +143,5 @@ Then pause notify, break the other spoke, and resume notify to see replay. The f
 ```
 
 Only `flux-hub`, `flux-spoke-1`, and `flux-spoke-2` are deleted.
+
+Official docs and videos for the notification-controller are collected in [Further reading](10-further-reading.md).
